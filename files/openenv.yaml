@@ -1,0 +1,35 @@
+name: email-triage-env
+version: 1.0.0
+description: >
+  An OpenEnv environment where an AI agent triages emails by assigning
+  labels, priorities, and deciding if a reply is needed.
+  Simulates a real-world task performed by support and operations teams daily.
+author: openenv-participant
+tasks:
+  - name: easy
+    description: Clearly urgent production outage email
+    difficulty: easy
+  - name: medium
+    description: Manager requesting budget revision by end of week
+    difficulty: medium
+  - name: hard
+    description: Phishing/spam email disguised as a prize notification
+    difficulty: hard
+observation_space:
+  email_id: string
+  subject: string
+  body: string
+  sender: string
+  task_description: string
+action_space:
+  label: "one of: urgent, spam, follow-up, archive"
+  priority: "integer 1-5"
+  reply_needed: boolean
+  reason: string (optional)
+reward_range: [0.0, 1.0]
+tags:
+  - email
+  - triage
+  - nlp
+  - real-world
+  - openenv
